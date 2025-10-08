@@ -1,0 +1,74 @@
+{% extends 'jobs/layout.html' %}
+
+
+{% block content %}
+
+<div class="mb-2 row">
+    <div class="col-md-9"></div>
+     <div class="col-md-3">
+      <form class="d-flex position-relative" method="post">
+          {% csrf_token %}
+        <input class="form-control pe-5" type="search" name="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="btn position-absolute end-0 top-0 mt-1 me-2 border-0 bg-transparent text-dark">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+  </div>
+</div>
+
+{% if jobs %}
+{% for job in jobs %}
+  <div class="card mb-3 bg-info">
+    <div class="card-body">
+      <h4>{{ job.title }}</h4>
+      <p>{{ job.location }} | Salary: {{ job.salary_range }}</p>
+      <p><b>Description :</b><br>{{ job.description }}</p>
+      <p>Apply before: <b>{{ job.closing_date }}</b></p>
+      <a href="/application/{{ job.id }}"><button class="btn btn-primary">APPLY NOW</button></a>
+    </div>
+  </div>
+
+{% endfor %}
+{% if jobs.has_other_pages %}
+<div class="col-3 ">
+<nav aria-label="...">
+  <ul class="pagination">
+    {% if jobs.has_previous %}
+        <li><a class="page-link" href="?page={{ jobs.previous_page_number }}">Prev</a></li>
+      {% endif %}
+   {% for num in jobs.paginator.page_range %}
+        <li class="{% if jobs.number == num %}active{% endif %} page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% endfor %}
+   {% if jobs.has_next %}
+        <li><a class="page-link" href="?page={{ jobs.next_page_number }}">Next</a></li>
+      {% endif %}
+  </ul>
+</nav>
+  </div>
+
+{% endif %}
+{% else %}
+
+   <div class="row justify-content-center bg-dark" style="margin:200px 200px 300px 200px;border:2px solid black;padding:50px; border-radius:10px">
+        <div class="d-flex justify-content-center align-items-center hight-container ">
+                <h1 style="" class="text-center font-weight-bold hight-container"><b class="text-danger">MATCH NOT FOUND</b></h1>
+        </div>
+    </div>
+
+{% endif %}
+
+<script>
+    function showMessage(msg){
+    alert(msg)
+    }
+    {% for message in messages %}
+    {% if message %}
+    showMessage('{{ message }}')
+    {% endif %}
+    {% endfor %}
+</script>
+
+
+{% endblock content %}

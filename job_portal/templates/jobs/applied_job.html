@@ -1,0 +1,47 @@
+{% extends 'jobs/layout.html' %}
+{% block content %}
+<div style="height:100vh">
+<h2 class="text-primary text-center"><b>Applied Jobs</b></h2>
+<table class="table table-primary">
+     <tr class="table-active">
+         <th>SN</th>
+         <th>NAME</th>
+         <th>EMAIL</th>
+         <th>TITLE</th>
+         <th>RESUME</th>
+         <th>ACTION</th>
+     </tr>
+    {% for jobs in job_data %}
+    <tr >
+        <td>{{ forloop.counter }}</td>
+        <td>{{ jobs.name }}</td>
+        <td>{{ jobs.email }}</td>
+        <td>{{ jobs.job }}</td>
+      <td><a href="{{ jobs.resume.url }}" target="_blank">View Resume</a></td>
+          <td>
+                  <a href="/update/{{jobs.id}}"><button class="btn btn-primary m-1"><i class="fa-solid fa-pen-to-square"></i></button></a>
+              <a href="/delete/{{jobs.id}}"><button onclick="return confirm('Are You Sure..!')" class="btn btn-danger m-1"><i class="fa-solid fa-trash"></i></button></a>
+          </td>
+
+
+    </tr>
+    {% endfor %}
+    {% if not job_data %}
+    <tr>
+        <th class="text-danger p-5 text-center " colspan="6">You Are Not Applied Any Job..!</th>
+    </tr>
+    {% endif %}
+</table>
+</div>
+
+<script>
+    function showMessage(msg){
+    alert(msg)
+    }
+    {% for message in messages %}
+    {% if message %}
+    showMessage('{{ message }}')
+    {% endif %}
+    {% endfor %}
+</script>
+{% endblock content %}
